@@ -51,3 +51,13 @@ A practical checklist for securing a fresh Linux server before it goes into prod
 - [ ] After any incident, write down what happened and what changed
 
 Security is a habit, not a one-time setup. Small checks done regularly beat a perfect setup that is never reviewed again.
+
+## Quick verification commands
+
+Run these after hardening to confirm the settings actually took effect:
+
+- `ss -tulpn` shows only the ports you intend to serve
+- `sudo sshd -T | grep -E 'passwordauthentication|permitrootlogin'` confirms key-only SSH and no direct root login
+- `sudo ufw status verbose` or your firewall equivalent shows default deny incoming
+- `systemctl list-timers` confirms automatic updates and backups are scheduled
+- `lastb | head` shows recent failed login attempts worth reviewing
